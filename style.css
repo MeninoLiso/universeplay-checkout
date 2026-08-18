@@ -1,0 +1,2080 @@
+
+    :root {
+      --bg-dark:          #000000;
+      --purple-primary:   #7C3AED;
+      --purple-secondary: #6366F1;
+      --purple-accent:    #A855F7;
+      --purple-glow:      rgba(124, 58, 237, 0.55);
+      --green-cta:        #22C55E;
+      --green-cta-hover:  #16a34a;
+      --text-white:       #FFFFFF;
+      --text-gray:        #D1D5DB;
+      --text-muted:       #9CA3AF;
+      --font-main:        'Inter', system-ui, -apple-system, sans-serif;
+      --radius-full:      9999px;
+      --radius-card:      20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 60% 35% at 50% 0%, rgba(124, 58, 237, 0.10) 0%, transparent 65%),
+        #000000;
+    }
+
+    .checkout-page {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .checkout-header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.6s ease both;
+    }
+
+    .checkout-header h1 {
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1.1;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .checkout-header p {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-gray);
+      line-height: 1.45;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .checkout-header p strong {
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .tab-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-full);
+      padding: 5px;
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.7s ease both;
+      animation-delay: 0.1s;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      color: var(--text-gray);
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+      outline: none;
+    }
+
+    .tab-btn:not(.active) {
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: var(--text-white);
+    }
+
+    .tab-btn.active {
+      background: var(--purple-primary);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.55);
+      border: 1.5px solid transparent;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .plans-panel {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .plans-panel.active {
+      display: flex;
+      animation: panelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-premium-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .promo-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-white);
+      letter-spacing: 0.4px;
+      background: #000000;
+      border-radius: 14px 14px 0 0;
+      padding: 8px 0 6px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-bottom: none;
+    }
+
+    .card-premium {
+      width: 100%;
+      background: linear-gradient(145deg, #7C3AED 0%, #9333EA 55%, #6D28D9 100%);
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      padding: 20px 18px 22px;
+      position: relative;
+      overflow: visible;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.12),
+        0 20px 60px -10px rgba(124, 58, 237, 0.7),
+        0 0 50px rgba(124, 58, 237, 0.25);
+    }
+
+    .card-premium::after {
+      content: '🔥';
+      position: absolute;
+      bottom: -14px;
+      right: -10px;
+      font-size: 72px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 12px rgba(255,100,0,0.5));
+      animation: flamePulse 2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50%       { transform: scale(1.1) rotate(3deg); }
+    }
+
+    .premium-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .premium-name {
+      flex-shrink: 0;
+    }
+
+    .premium-name .plan-title {
+      font-size: clamp(26px, 7vw, 32px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+      line-height: 1;
+      display: block;
+    }
+
+    .premium-name .plan-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .premium-pricing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-old {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      text-decoration: line-through;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .price-new {
+      font-size: clamp(32px, 8.5vw, 38px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      display: block;
+    }
+
+    .features-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 16px;
+      margin-bottom: 16px;
+    }
+
+    .features-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .features-box ul li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #000000;
+      line-height: 1.3;
+      animation: listItemFade 0.4s ease backwards;
+    }
+
+    .plans-panel.active .features-box ul li:nth-child(1) { animation-delay: 0.1s; }
+    .plans-panel.active .features-box ul li:nth-child(2) { animation-delay: 0.2s; }
+    .plans-panel.active .features-box ul li:nth-child(3) { animation-delay: 0.3s; }
+    .plans-panel.active .features-box ul li:nth-child(4) { animation-delay: 0.4s; }
+    .plans-panel.active .features-box ul li:nth-child(5) { animation-delay: 0.5s; }
+    .plans-panel.active .features-box ul li:nth-child(6) { animation-delay: 0.6s; }
+    .plans-panel.active .features-box ul li:nth-child(7) { animation-delay: 0.7s; }
+
+    @keyframes listItemFade {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .features-box ul li .check-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, #22C55E 0%, #16a34a 100%);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45), 0 0 0 1px rgba(255,255,255,0.1);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      animation: buttonPulse 2.5s infinite;
+    }
+
+    @keyframes buttonPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); transform: scale(1.02); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); transform: scale(1); }
+    }
+
+    .btn-buy::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-25deg);
+      animation: shineSweep 3s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      20% { left: 200%; }
+      100% { left: 200%; }
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 16px rgba(34, 197, 94, 0.4), 0 0 0 2px rgba(255,255,255,0.2);
+      animation: none;
+    }
+
+    .btn-buy:active {
+      transform: translateY(0) scale(0.95);
+    }
+
+    .card-normal {
+      width: 100%;
+      background: #000000;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: var(--radius-card);
+      padding: 20px 18px 22px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .normal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .normal-name .plan-title {
+      font-size: clamp(24px, 6.5vw, 30px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.8px;
+      line-height: 1;
+      display: block;
+    }
+
+    .normal-name .plan-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .normal-pricing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .normal-pricing .price-old {
+      color: rgba(255,255,255,0.45);
+    }
+
+    .normal-pricing .price-new {
+      font-size: clamp(30px, 8vw, 36px);
+      color: #fff;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-premium-wrapper {
+      animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 0.05s;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-premium-wrapper:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .card-normal {
+      animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 0.15s;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)  scale(1); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 20px 60px -10px rgba(124,58,237,0.7), 0 0 50px rgba(124,58,237,0.25); }
+      50%       { box-shadow: 0 0 0 1px rgba(255,255,255,0.18), 0 20px 70px -8px  rgba(124,58,237,0.85), 0 0 70px rgba(124,58,237,0.4); }
+    }
+
+    .card-premium {
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    
+    .card-premium-wrapper:hover .card-premium::after {
+      transform: scale(1.15) rotate(5deg) !important;
+      filter: drop-shadow(0 6px 16px rgba(255,100,0,0.8));
+      transition: all 0.3s ease;
+    }
+    
+    .card-normal {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-normal:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    @media (max-width: 360px) {
+      .tab-btn { padding: 8px 14px; font-size: 13px; }
+      .price-new { font-size: 28px; }
+    }
+  
+
+/* ===== Pré-checkout integrado ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple: #7c3aed;
+  --purple-dark: #6528d9;
+  --field: #121212;
+  --card: #171717;
+  --white: #ffffff;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+  background: #000000;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pre-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  background: #000000;
+}
+
+.pre-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: #000000;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.95);
+  animation: pre-enter 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pre-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 30;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.close-button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ===== Banner: mesma linguagem visual do popup existente ===== */
+
+.logos-banner {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  background: #000000;
+  overflow: hidden;
+}
+
+.banner-svg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.banner-logos-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  z-index: 2;
+}
+
+.logo-slot {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.logo-netflix,
+.logo-prime,
+.logo-hbo {
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+.logo-netflix {
+  height: 68px;
+  width: auto;
+}
+
+.logo-prime {
+  width: 80px;
+  height: auto;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+}
+
+.logo-hbo {
+  width: 76px;
+  height: auto;
+}
+
+.banner-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 70%,
+    #000000 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ===== Corpo ===== */
+
+.pre-body {
+  position: relative;
+  z-index: 10;
+  padding: 15px 24px 18px;
+  background: #000000;
+}
+
+.headline {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.headline p {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.25px;
+}
+
+.headline strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.headline span {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+/* ===== Formulário ===== */
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.lead-form .field-wrap {
+  width: 100%;
+}
+
+.lead-form input {
+  width: 100%;
+  height: 35px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  outline: none;
+  background: #111111;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 400;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.lead-form input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.lead-form input:focus {
+  border-color: rgba(124, 58, 237, 0.65);
+  background: #171717;
+}
+
+.lead-form input.input-invalid {
+  border-color: rgba(239, 68, 68, 0.85);
+}
+
+/* Telefone — mesma estrutura/comportamento visual do popup */
+.pre-phone-field {
+  width: 100%;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.pre-phone-field:focus-within {
+  border-color: rgba(124, 58, 237, 0.6);
+  background: #181818;
+}
+
+.pre-phone-field > label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: text;
+  display: block;
+}
+
+.pre-phone-row {
+  display: grid;
+  grid-template-columns: auto 44px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.pre-phone-country {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.pre-phone-row input {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.pre-phone-row input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.pre-phone-row input:focus {
+  border: 0;
+  background: transparent;
+}
+
+#pre-phone-ddd {
+  text-align: center;
+}
+
+.pre-phone-field .field-error {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.pre-phone-field:has(.input-invalid) {
+  border-color: rgba(239, 68, 68, 0.85);
+}
+
+.field-error,
+.form-error {
+  display: block;
+  min-height: 14px;
+  margin: 4px 3px 0;
+  color: #f87171;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.form-error {
+  margin-top: -4px;
+  margin-bottom: -4px;
+  text-align: center;
+}
+
+/* ===== Seleção de pagamento ===== */
+
+.payment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.payment-option {
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  width: 100%;
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px 0 19px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  background: #171717;
+}
+
+.pix-option {
+  background: linear-gradient(135deg, #8a4bf1 0%, #7c3aed 48%, #6528d9 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 26px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.discount-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 143px;
+  padding: 3px 14px 4px;
+  border-radius: 999px;
+  background: #201038;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.payment-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pix-option .payment-label {
+  color: #ffffff;
+}
+
+.payment-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.card-brands {
+  gap: 5px;
+}
+
+.brand-box {
+  width: 49px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.brand-box img {
+  display: block;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+}
+
+.pix-box {
+  width: 49px;
+  height: 29px;
+}
+
+.pix-box img {
+  width: 26px;
+  height: 26px;
+}
+
+.elo-box {
+  background: #000000;
+}
+
+.elo-box img {
+  width: 92%;
+  height: 74%;
+}
+
+.mastercard-box img {
+  width: 82%;
+  height: 84%;
+}
+
+.boleto-box {
+  width: 49px;
+  height: 29px;
+}
+
+.boleto-box img {
+  width: 96%;
+  height: 90%;
+}
+
+.radio {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.pix-option .radio {
+  border-color: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.payment-option:hover {
+  border-color: rgba(124, 58, 237, 0.45);
+  transform: translateY(-1px);
+}
+
+.payment-option.payment-selected {
+  border-color: rgba(124, 58, 237, 0.9);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.16), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.pix-option.payment-selected {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.28), 0 8px 28px rgba(124, 58, 237, 0.35);
+}
+
+.payment-option.payment-selected .radio {
+  border-color: #ffffff;
+  background: radial-gradient(circle, #ffffff 0 5px, transparent 6px);
+}
+
+.pix-option.payment-selected .radio {
+  border-color: #ffffff;
+  background: radial-gradient(circle, #ffffff 0 5px, transparent 6px), rgba(0, 0, 0, 0.38);
+}
+
+/* ===== Ações ===== */
+
+.actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.secondary-button,
+.main-button {
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.secondary-button {
+  flex: 0 0 113px;
+  background: #171717;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.main-action-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.main-button {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #8a4bf1 0%, #7c3aed 48%, #6530c8 100%);
+  font-size: 15px;
+  box-shadow: 0 7px 24px rgba(124, 58, 237, 0.48), 0 0 24px rgba(124, 58, 237, 0.18);
+}
+
+.main-button::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 62%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+
+.free-month-badge {
+  position: absolute;
+  z-index: 2;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 128px;
+  padding: 3px 12px 4px;
+  border-radius: 999px;
+  background: #1f1238;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ===== Selos ===== */
+
+.trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 29px;
+}
+
+.trust-badges img {
+  display: block;
+  object-fit: contain;
+}
+
+.ssl-badge {
+  width: 90px;
+  height: 90px;
+}
+
+.quality-badge {
+  width: 96px;
+  height: 96px;
+}
+
+/* ===== Responsividade ===== */
+
+@media (max-width: 380px) {
+  .logos-banner { height: 130px; }
+  .logo-netflix { height: 58px; }
+  .logo-hbo { width: 68px; }
+  .logo-prime { width: 72px; }
+  .pre-body { padding-left: 20px; padding-right: 20px; }
+  .headline p { font-size: 16px; }
+  .card-brands { gap: 4px; }
+  .brand-box { width: 46px; height: 28px; }
+  .secondary-button { flex-basis: 112px; }
+  .ssl-badge { width: 86px; height: 86px; }
+  .quality-badge { width: 92px; height: 92px; }
+}
+
+@media (max-width: 340px) {
+  .pre-body { padding-left: 16px; padding-right: 16px; }
+  .payment-option { padding-left: 15px; padding-right: 10px; }
+  .card-brands { gap: 3px; }
+  .brand-box { width: 43px; height: 27px; }
+  .radio { width: 20px; height: 20px; flex-basis: 20px; }
+  .secondary-button { flex-basis: 105px; }
+  .main-button { font-size: 14px; }
+  .ssl-badge { width: 82px; height: 82px; }
+  .quality-badge { width: 88px; height: 88px; }
+}
+
+/* ===== Desktop: manter a página no mesmo enquadramento mobile do projeto ===== */
+
+@media (min-width: 481px) {
+  body {
+    background: #1a1a1a;
+  }
+
+  .pre-card {
+    max-width: 480px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), 0 0 100px rgba(0, 0, 0, 0.15);
+  }
+}
+
+
+/* ===== Rodapé ===== */
+.pre-footer {
+  margin-top: 24px;
+  padding: 0 0 4px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+
+/* ================================================================
+   REFINO FINAL — PRÉ CHECKOUT
+   Campos compactos, telefone na mesma altura e DDD sempre visível.
+   ================================================================ */
+
+.pre-body {
+  padding: 14px 24px 22px;
+}
+
+.headline {
+  margin-bottom: 14px;
+}
+
+.headline p {
+  line-height: 1.2;
+}
+
+.headline span {
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+.lead-form {
+  gap: 7px;
+  margin-bottom: 0;
+}
+
+.lead-form input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Nome e email não reservam espaço quando não existe mensagem de erro. */
+.field-error:empty,
+.form-error:empty {
+  display: none;
+}
+
+.field-error,
+.form-error {
+  min-height: 0;
+  height: auto;
+  margin: 2px 3px 0;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+/* Telefone: exatamente a mesma altura visual dos demais campos. */
+.pre-phone-field {
+  position: relative;
+  height: 44px;
+  min-height: 44px;
+  padding: 4px 14px 3px;
+  gap: 0;
+  border-radius: 10px;
+}
+
+.pre-phone-field > label {
+  font-size: 10px;
+  line-height: 11px;
+}
+
+.pre-phone-row {
+  min-height: 20px;
+  height: 20px;
+  grid-template-columns: 31px 38px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.pre-phone-country,
+.pre-phone-row input {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pre-phone-country {
+  font-weight: 700;
+}
+
+#pre-phone-ddd {
+  width: 38px;
+  min-width: 38px;
+  text-align: center;
+}
+
+#pre-phone {
+  min-width: 0;
+}
+
+/* O erro fica abaixo do campo sem cobrir +55 / DDD / Número. */
+.pre-phone-field .field-error:not(:empty) {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -17px;
+  margin: 0;
+  z-index: 5;
+}
+
+.payment-section {
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.payment-option {
+  height: 58px;
+  padding: 0 14px 0 19px;
+  border-radius: 14px;
+}
+
+.actions {
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.secondary-button,
+.main-button {
+  height: 42px;
+  border-radius: 12px;
+}
+
+.secondary-button {
+  flex-basis: 116px;
+}
+
+.main-button {
+  font-size: 15px;
+}
+
+.trust-badges {
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pre-footer {
+  margin-top: 14px;
+}
+
+@media (max-width: 380px) {
+  .pre-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .lead-form {
+    gap: 6px;
+  }
+
+  .pre-phone-row {
+    grid-template-columns: 31px 36px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  #pre-phone-ddd {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .payment-section {
+    margin-top: 11px;
+  }
+
+  .payment-option {
+    padding-left: 15px;
+    padding-right: 11px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .secondary-button {
+    flex-basis: 112px;
+  }
+}
+
+@media (max-width: 340px) {
+  .pre-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .lead-form {
+    gap: 5px;
+  }
+
+  .lead-form input {
+    height: 42px;
+  }
+
+  .pre-phone-field {
+    height: 42px;
+    min-height: 42px;
+  }
+
+  .pre-phone-row {
+    height: 19px;
+    min-height: 19px;
+    grid-template-columns: 29px 34px minmax(0, 1fr);
+  }
+
+  #pre-phone-ddd {
+    width: 34px;
+    min-width: 34px;
+  }
+
+  .payment-section {
+    margin-top: 10px;
+  }
+
+  .secondary-button {
+    flex-basis: 105px;
+  }
+}
+
+/* ================================================================
+   AJUSTE FINAL — referência visual do checkout
+   ================================================================ */
+
+/* Campos compactos e uniformes */
+.lead-form {
+  gap: 8px;
+}
+
+.lead-form > .field-wrap {
+  margin: 0;
+}
+
+.lead-form input:not(.pre-phone-row input) {
+  height: 44px;
+}
+
+/* Telefone: mesma altura dos outros campos, com DDD realmente visível. */
+.pre-phone-field {
+  height: 44px;
+  min-height: 44px;
+  padding: 4px 14px 3px;
+  overflow: visible;
+}
+
+.pre-phone-row {
+  display: grid;
+  grid-template-columns: 45px 58px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 9px;
+  height: 20px;
+  min-height: 20px;
+}
+
+.pre-phone-country,
+.pre-phone-row input {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+#pre-phone-ddd {
+  width: 58px;
+  min-width: 58px;
+  text-align: center;
+}
+
+/* Pequena separação extra entre telefone e Pix, como na referência. */
+.payment-section {
+  margin-top: 18px;
+}
+
+/* Mantém o erro abaixo do telefone sem esconder o DDD. */
+.pre-phone-field .field-error:not(:empty) {
+  bottom: -17px;
+  left: 14px;
+  right: 14px;
+}
+
+@media (max-width: 380px) {
+  .pre-phone-row {
+    grid-template-columns: 42px 54px minmax(0, 1fr);
+    column-gap: 7px;
+  }
+
+  #pre-phone-ddd {
+    width: 54px;
+    min-width: 54px;
+  }
+}
+
+/* ================================================================
+   CORREÇÃO DEFINITIVA — TELEFONE / DDD / ESPAÇAMENTO DO PIX
+   ================================================================ */
+.pre-phone-field {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 4px 14px 3px !important;
+  overflow: visible !important;
+}
+
+.pre-phone-row {
+  display: grid !important;
+  grid-template-columns: 48px 58px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  width: 100% !important;
+  height: 21px !important;
+  min-height: 21px !important;
+}
+
+.pre-phone-country {
+  width: 48px !important;
+  min-width: 48px !important;
+  font-size: 14px !important;
+  line-height: 21px !important;
+  white-space: nowrap !important;
+}
+
+#pre-phone-ddd {
+  display: block !important;
+  width: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  height: 21px !important;
+  padding: 0 2px !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  line-height: 21px !important;
+  overflow: visible !important;
+}
+
+#pre-phone-ddd::placeholder {
+  opacity: 1 !important;
+  color: rgba(255,255,255,.62) !important;
+}
+
+#pre-phone {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 21px !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  line-height: 21px !important;
+}
+
+/* Um pouco mais de respiro entre o telefone e o Pix. */
+.payment-section {
+  margin-top: 22px !important;
+}
+
+@media (max-width: 380px) {
+  .pre-phone-row {
+    grid-template-columns: 46px 54px minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+  }
+
+  .pre-phone-country {
+    width: 46px !important;
+    min-width: 46px !important;
+  }
+
+  #pre-phone-ddd {
+    width: 54px !important;
+    min-width: 54px !important;
+    max-width: 54px !important;
+  }
+
+  .payment-section {
+    margin-top: 20px !important;
+  }
+}
+
+/* AJUSTE FINAL — mais distância entre Telefone e Pix */
+.payment-section {
+  margin-top: 40px !important;
+}
+
+@media (max-width: 380px) {
+  .payment-section {
+    margin-top: 36px !important;
+  }
+}
+
+/* ===== Estados PREMIUM: Mensal / Trimestral / Semestral ===== */
+.payment-option[hidden],
+.secondary-button[hidden] {
+  display: none !important;
+}
+
+.plan-monthly .payment-section {
+  margin-top: 12px;
+}
+
+.plan-monthly .free-month-badge {
+  min-width: 118px;
+}
+
+.plan-semiannual .actions {
+  justify-content: center;
+}
+
+.plan-semiannual .main-action-wrap {
+  flex: 0 1 auto;
+  width: min(260px, 100%);
+}
+
+.plan-semiannual .main-button {
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+
+.plan-semiannual .free-month-badge {
+  top: auto;
+  bottom: -16px;
+}
+
+.plan-semiannual .trust-badges {
+  margin-top: 37px;
+}
+
+@media (max-width: 380px) {
+  .plan-semiannual .main-action-wrap {
+    width: min(252px, 100%);
+  }
+
+  .plan-semiannual .main-button {
+    font-size: 14px;
+  }
+}
+
+
+/* ===== Popup Premium dos planos Normais ===== */
+body.popup-open {
+  overflow: hidden;
+}
+
+.upgrade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px 54px;
+  overflow-y: auto;
+}
+
+.upgrade-overlay[hidden] {
+  display: none;
+}
+
+.upgrade-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: upgrade-fade-in 0.18s ease-out both;
+}
+
+.upgrade-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 360px);
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+  padding: 0;
+  text-align: center;
+  scrollbar-width: none;
+  animation: upgrade-pop-in 0.28s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.upgrade-modal::-webkit-scrollbar {
+  display: none;
+}
+
+.upgrade-modal h2 {
+  color: #ffffff;
+  font-size: clamp(20px, 5.7vw, 25px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.55px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+}
+
+.upgrade-copy {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,.84);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.28;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+
+.upgrade-copy strong {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.upgrade-premium-card {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 22px 45px rgba(0,0,0,.55));
+}
+
+.upgrade-promo-label {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 8px 0 7px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  background: #000000;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .35px;
+}
+
+.upgrade-card-body {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  padding: 20px 18px 22px;
+  text-align: left;
+}
+
+.upgrade-card-title {
+  margin-bottom: 16px;
+  color: #ffffff;
+  font-size: clamp(28px, 7.5vw, 34px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.upgrade-features-box {
+  margin-bottom: 16px;
+}
+
+.upgrade-features-box ul {
+  gap: 8px;
+}
+
+.upgrade-features-box ul li {
+  font-size: 13px;
+}
+
+.upgrade-features-box ul li span {
+  color: #000000;
+}
+
+.upgrade-premium-button {
+  margin-top: 0;
+}
+
+.upgrade-keep-normal {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: auto;
+  margin: 8px auto 0;
+  padding: 2px 8px 4px;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.78);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.upgrade-keep-normal:hover {
+  color: #ffffff;
+}
+
+.upgrade-marquee {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  height: 31px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 50%, #7c3aed 100%);
+  box-shadow: 0 -4px 20px rgba(124,58,237,.35);
+  pointer-events: none;
+}
+
+.upgrade-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  animation: upgrade-marquee 15s linear infinite;
+  will-change: transform;
+}
+
+.upgrade-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 34px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .15px;
+}
+
+@keyframes upgrade-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@keyframes upgrade-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes upgrade-pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 380px) {
+  .upgrade-overlay {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .upgrade-modal {
+    width: min(100%, 350px);
+  }
+
+  .upgrade-copy {
+    font-size: 12px;
+  }
+
+  .upgrade-copy-break {
+    display: none;
+  }
+
+  .upgrade-card-body {
+    padding: 18px 15px 20px;
+  }
+
+  .upgrade-features-box {
+    padding: 14px 13px;
+  }
+
+  .upgrade-features-box ul li {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .upgrade-marquee-track span {
+    font-size: 12px;
+  }
+}
+
+
+/* ===== Integração Checkout + Pré-checkout ===== */
+[hidden] { display: none !important; }
+#pre-view { width: 100%; min-height: 100vh; }
+body.view-pre { background: #000 !important; }
+body.view-plans { background: #000 !important; }
+#pre-view .pre-page { min-height: 100vh; }
+#plans-view, #pre-view { animation: integratedViewIn .22s ease both; }
+@keyframes integratedViewIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ================================================================
+   AJUSTE FINAL — POPUP PREMIUM FIEL AO CARD ORIGINAL
+   Mantém a identidade do .card-premium existente e reduz apenas
+   escala/espacamentos para reproduzir o card compacto da referência.
+   ================================================================ */
+.upgrade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px 48px;
+  overflow: hidden;
+}
+
+.upgrade-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.80);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.upgrade-modal {
+  position: relative;
+  z-index: 2;
+  width: min(430px, calc(100vw - 24px));
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  text-align: center;
+  scrollbar-width: none;
+  animation: upgrade-pop-in .28s cubic-bezier(.22,1,.36,1) both;
+}
+
+.upgrade-modal h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(20px, 5vw, 25px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.55px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+}
+
+.upgrade-copy {
+  margin: 9px 0 15px;
+  color: rgba(255,255,255,.84);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.28;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+
+/* O card continua sendo .card-premium; aqui apenas limitamos a largura
+   para manter a mesma proporção compacta da referência. */
+.upgrade-premium-card {
+  position: relative;
+  width: 306px;
+  max-width: calc(100vw - 34px);
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 45px rgba(0,0,0,.55));
+}
+
+.upgrade-promo-label {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 30px;
+  padding: 7px 0 6px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: .35px;
+}
+
+.upgrade-card-body {
+  width: 100%;
+  padding: 20px 15px 15px;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  text-align: left;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12),
+    0 20px 60px -10px rgba(124,58,237,.7),
+    0 0 50px rgba(124,58,237,.25);
+}
+
+.upgrade-card-title {
+  margin: 0 0 13px;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.8px;
+  text-align: center;
+}
+
+.upgrade-features-box {
+  margin: 0 0 10px;
+  padding: 10px 11px;
+  border-radius: 16px;
+}
+
+.upgrade-features-box ul {
+  gap: 4px;
+}
+
+.upgrade-features-box ul li {
+  min-height: 16px;
+  gap: 5px;
+  font-size: 10.2px;
+  font-weight: 600;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.upgrade-features-box ul li .check-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.upgrade-premium-button {
+  width: 210px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.upgrade-keep-normal {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 7px auto 0;
+  padding: 0 4px 2px;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.82);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.upgrade-marquee {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  height: 31px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg,#7c3aed 0%,#8b5cf6 50%,#7c3aed 100%);
+  box-shadow: 0 -4px 20px rgba(124,58,237,.35);
+  pointer-events: none;
+}
+
+.upgrade-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  animation: upgrade-marquee 14s linear infinite;
+  will-change: transform;
+}
+
+.upgrade-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 28px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 31px;
+  letter-spacing: .15px;
+}
+
+@keyframes upgrade-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@media (max-width: 380px) {
+  .upgrade-overlay {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .upgrade-modal {
+    width: min(430px, calc(100vw - 16px));
+  }
+
+  .upgrade-premium-card {
+    width: min(306px, calc(100vw - 24px));
+  }
+
+  .upgrade-card-body {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .upgrade-features-box {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .upgrade-features-box ul li {
+    font-size: 9.6px;
+    gap: 4px;
+  }
+
+  .upgrade-premium-button {
+    width: min(210px, 100%);
+  }
+}
+
+/* Botão pertence visualmente à caixa branca, como no card Premium original. */
+.upgrade-features-box .upgrade-premium-button {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.upgrade-card-body {
+  padding: 20px 24px 29px;
+}
+
+.upgrade-features-box {
+  padding: 12px 11px;
+}
+
+.upgrade-features-box ul {
+  gap: 4px;
+}
+
+.upgrade-features-box ul li {
+  min-height: 16px;
+  font-size: 10.2px;
+  line-height: 1.2;
+}
+
+/* ================================================================
+   AJUSTE FINAL — ESTEIRA NO MESMO ENQUADRAMENTO MOBILE
+   A faixa acompanha a largura do popup, não a viewport inteira,
+   e fica logo abaixo do conteúdo da oferta.
+   ================================================================ */
+.upgrade-overlay {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 18px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.upgrade-marquee {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  flex: 0 0 auto;
+  width: min(430px, calc(100vw - 24px));
+  max-width: 100%;
+  height: 31px;
+  margin-top: 18px;
+  border-radius: 0;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.upgrade-marquee-track {
+  width: max-content;
+  min-width: 100%;
+}
+
+@media (max-width: 380px) {
+  .upgrade-overlay {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .upgrade-marquee {
+    width: min(306px, calc(100vw - 24px));
+    margin-top: 16px;
+    height: 29px;
+  }
+
+  .upgrade-marquee-track span {
+    font-size: 12px;
+    line-height: 29px;
+  }
+}

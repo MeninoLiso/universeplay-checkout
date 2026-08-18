@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escolha o melhor plano Universe Play para você. Acesso a +50.000 conteúdos, filmes, séries e canais ao vivo.">
+  <title>Garanta Sua Licença – Space Play</title>
+  <link rel="icon" href="elements/space play.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="view-plans">
+  <div id="plans-view">
+    <main class="checkout-page" role="main">
+      
+<nav style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 20px; animation: fadeSlideDown 0.4s ease both;">
+<a href="#" id="back-from-plans" style="display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 15px; font-weight: 600; padding: 6px 12px; margin-left: -12px; border-radius: 8px; background: rgba(255,255,255,0.05); transition: background 0.2s;">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+      Voltar
+    </a>
+</nav>
+<header class="checkout-header">
+<h1>Garanta Sua Licença</h1>
+<p>Compare nossos planos e escolha qual <strong>faz mais sentido para você</strong></p>
+</header>
+<nav aria-label="Escolha o período do plano" class="tab-switcher" role="tablist">
+<button aria-controls="panel-mensal" aria-selected="false" class="tab-btn" id="tab-mensal" onclick="switchTab('mensal')" role="tab">Mensal</button>
+<button aria-controls="panel-trimestral" aria-selected="false" class="tab-btn" id="tab-trimestral" onclick="switchTab('trimestral')" role="tab">Trimestral</button>
+<button aria-controls="panel-semestral" aria-selected="true" class="tab-btn active" id="tab-semestral" onclick="switchTab('semestral')" role="tab">Semestral</button>
+</nav>
+<section aria-labelledby="tab-mensal" class="plans-panel" id="panel-mensal" role="tabpanel">
+<div class="card-premium-wrapper">
+<div class="promo-label">Promoção Especial</div>
+<div class="card-premium" data-plan-id="PPM" data-pre-url="Pre/?plano=PPM" id="PPM">
+<div class="premium-top">
+<div class="premium-name">
+<span class="plan-title">PREMIUM</span>
+<span class="plan-sub">Mensal</span>
+</div>
+<div class="premium-pricing">
+<span class="price-old">R$89,99 por</span>
+<span class="price-new">44,99</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Assista em qualquer aparelho</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso vitalício por 1 mês inteiro</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Até 3 telas simultâneas</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso Antecipado a lançamentos</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Premium Mensal" class="btn-buy" data-plan-id="PPM" type="button">Comprar Agora</button>
+</div>
+</div>
+<div class="card-normal" data-plan-id="PNM" data-pre-url="Pre/?plano=PNM" id="PNM">
+<div class="normal-top">
+<div class="normal-name">
+<span class="plan-title">NORMAL</span>
+<span class="plan-sub">Mensal</span>
+</div>
+<div class="normal-pricing">
+<span class="price-old">R$69,99 por</span>
+<span class="price-new">34,99</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Apenas televisão</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso por apenas 1 mês</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Normal Mensal" class="btn-buy" data-plan-id="PNM" type="button">Comprar Agora</button>
+</div>
+</section>
+<section aria-labelledby="tab-trimestral" class="plans-panel" id="panel-trimestral" role="tabpanel">
+<div class="card-premium-wrapper">
+<div class="promo-label">Promoção Especial</div>
+<div class="card-premium" data-plan-id="PPT" data-pre-url="Pre/?plano=PPT" id="PPT">
+<div class="premium-top">
+<div class="premium-name">
+<span class="plan-title">PREMIUM</span>
+<span class="plan-sub">Trimestral</span>
+</div>
+<div class="premium-pricing">
+<span class="price-old">R$135,00 por</span>
+<span class="price-new">109,99</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Assista em qualquer aparelho</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso vitalício por 3 meses</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Até 3 telas simultâneas</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso Antecipado a lançamentos</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Premium Trimestral" class="btn-buy" data-plan-id="PPT" type="button">Comprar Agora</button>
+</div>
+</div>
+<div class="card-normal" data-plan-id="PNT" data-pre-url="Pre/?plano=PNT" id="PNT">
+<div class="normal-top">
+<div class="normal-name">
+<span class="plan-title">NORMAL</span>
+<span class="plan-sub">Trimestral</span>
+</div>
+<div class="normal-pricing">
+<span class="price-old">R$105,00 por</span>
+<span class="price-new">99,99</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Apenas televisão</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso por apenas 3 meses</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Normal Trimestral" class="btn-buy" data-plan-id="PNT" type="button">Comprar Agora</button>
+</div>
+</section>
+<section aria-labelledby="tab-semestral" class="plans-panel active" id="panel-semestral" role="tabpanel">
+<div class="card-premium-wrapper">
+<div class="promo-label">Promoção Especial</div>
+<div class="card-premium" data-plan-id="PPS" data-pre-url="Pre/?plano=PPS" id="PPS">
+<div class="premium-top">
+<div class="premium-name">
+<span class="plan-title">PREMIUM</span>
+<span class="plan-sub">Semestral</span>
+</div>
+<div class="premium-pricing">
+<span class="price-old">R$270,00 por</span>
+<span class="price-new">224,99</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> 1 mês de graça</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Assista em qualquer aparelho</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso vitalício por 6 meses</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Até 3 telas simultâneas</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso Antecipado a lançamentos</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Premium Semestral" class="btn-buy" data-plan-id="PPS" type="button">Comprar Agora</button>
+</div>
+</div>
+<div class="card-normal" data-plan-id="PNS" data-pre-url="Pre/?plano=PNS" id="PNS">
+<div class="normal-top">
+<div class="normal-name">
+<span class="plan-title">NORMAL</span>
+<span class="plan-sub">Semestral</span>
+</div>
+<div class="normal-pricing">
+<span class="price-new" style="font-size: clamp(28px, 7.5vw, 34px);">210,00</span>
+</div>
+</div>
+<div class="features-box">
+<ul>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Apenas televisão</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> 1 mês de graça</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso por apenas 6 meses</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+<li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+</ul>
+</div>
+<button aria-label="Comprar plano Normal Semestral" class="btn-buy" data-plan-id="PNS" type="button">Comprar Agora</button>
+</div>
+</section>
+
+    </main>
+    <footer style="
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding: 20px 20px 32px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+">
+  © 2026 Space Play. Todos os direitos reservados.
+</footer>
+  </div>
+
+  <div id="pre-view" hidden>
+    <main class="pre-page">
+<section aria-label="Pré checkout Space Play" class="pre-card">
+<button aria-label="Fechar" class="close-button" type="button">X</button>
+<!-- Banner inspirado diretamente no banner existente do popup da LP -->
+<div class="logos-banner">
+<svg aria-hidden="true" class="banner-svg-bg" preserveaspectratio="none" viewbox="0 0 360 145">
+<defs>
+<radialgradient cx="50%" cy="50%" id="netflixGrad" r="50%">
+<stop offset="0%" stop-color="#1e1817"></stop>
+<stop offset="100%" stop-color="#0d0a0a"></stop>
+</radialgradient>
+<lineargradient id="primeGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#00a0e3"></stop>
+<stop offset="50%" stop-color="#00609b"></stop>
+<stop offset="100%" stop-color="#001833"></stop>
+</lineargradient>
+<radialgradient cx="50%" cy="50%" id="hboGrad" r="50%">
+<stop offset="0%" stop-color="#141829"></stop>
+<stop offset="100%" stop-color="#080a12"></stop>
+</radialgradient>
+</defs>
+<path d="M0,0 L140,0 L100,145 L0,145 Z" fill="url(#netflixGrad)"></path>
+<path d="M139,0 L260,0 L220,145 L99,145 Z" fill="url(#primeGrad)"></path>
+<path d="M259,0 L360,0 L360,145 L219,145 Z" fill="url(#hboGrad)"></path>
+</svg>
+<div class="banner-logos-overlay">
+<div class="logo-slot">
+<img alt="Netflix" class="logo-netflix" src="elements/pre/logo1.png"/>
+</div>
+<div class="logo-slot">
+<img alt="Prime Video" class="logo-prime" src="elements/pre/logo2.png"/>
+</div>
+<div class="logo-slot">
+<img alt="HBO Max" class="logo-hbo" src="elements/pre/logo3.png"/>
+</div>
+</div>
+<div class="banner-bottom-fade"></div>
+</div>
+<div class="pre-body">
+<header class="headline">
+<p>
+            Você está a um passo de garantir <strong id="plan-headline-period">3 meses</strong> de acesso vitalício à Space Play.
+          </p>
+<span>Preencha esses dados para que<br/>possamos <strong>enviar o seu acesso.</strong></span>
+</header>
+<form class="lead-form" id="pre-form" novalidate="">
+<div class="field-wrap">
+<input aria-describedby="pre-name-error" autocomplete="name" id="pre-name" name="nome" placeholder="Nome e sobrenome:" type="text"/>
+<small class="field-error" id="pre-name-error" role="alert"></small>
+</div>
+<div class="field-wrap">
+<input aria-describedby="pre-email-error" autocomplete="email" id="pre-email" inputmode="email" name="email" placeholder="Email:" type="email"/>
+<small class="field-error" id="pre-email-error" role="alert"></small>
+</div>
+<div class="field-wrap pre-phone-field">
+<label for="pre-phone-ddd">Telefone:</label>
+<div class="pre-phone-row">
+<span class="pre-phone-country">+55</span>
+<input aria-label="DDD" autocomplete="tel-area-code" id="pre-phone-ddd" inputmode="numeric" maxlength="2" name="ddd" placeholder="DDD" required="" type="tel"/>
+<input aria-describedby="pre-phone-error" aria-label="Número de telefone" autocomplete="tel-national" id="pre-phone" inputmode="numeric" maxlength="11" name="telefone" placeholder="Número" required="" type="tel"/>
+</div>
+<small class="field-error" id="pre-phone-error" role="alert"></small>
+</div>
+<input id="pre-payment" name="pagamento" type="hidden" value=""/>
+<small class="form-error" id="pre-payment-error" role="alert"></small>
+</form>
+<section aria-label="Seleção de pagamento" class="payment-section">
+<div aria-checked="false" class="payment-option pix-option" data-payment="Pix" role="radio" tabindex="0">
+<div class="discount-badge">5% de Desconto</div>
+<div class="payment-label">Pix</div>
+<div class="payment-right">
+<span class="brand-box pix-box">
+<img alt="Pix" src="elements/pre/pixlogo.png"/>
+</span>
+<span aria-hidden="true" class="radio"></span>
+</div>
+</div>
+<div aria-checked="false" class="payment-option card-option" data-payment="Cartão" role="radio" tabindex="0">
+<div class="payment-label">Cartão</div>
+<div class="payment-right card-brands">
+<span class="brand-box"><img alt="Visa" src="elements/pre/visalogo.png"/></span>
+<span class="brand-box elo-box"><img alt="Elo" src="elements/pre/elo.png"/></span>
+<span class="brand-box mastercard-box"><img alt="Mastercard" src="elements/pre/mastercard.png"/></span>
+<span aria-hidden="true" class="radio"></span>
+</div>
+</div>
+<div aria-checked="false" class="payment-option" data-payment="Boleto" role="radio" tabindex="0">
+<div class="payment-label">Boleto</div>
+<div class="payment-right">
+<span class="brand-box boleto-box">
+<img alt="Boleto" src="elements/pre/boleto.png"/>
+</span>
+<span aria-hidden="true" class="radio"></span>
+</div>
+</div>
+</section>
+<div class="actions">
+<button class="secondary-button" data-submit-intent="proceed" form="pre-form" id="pre-proceed" type="submit">Prosseguir</button>
+<div class="main-action-wrap">
+<div class="free-month-badge" id="free-month-badge">+1 Mês Grátis</div>
+<button class="main-button" data-submit-intent="more-time" form="pre-form" id="pre-more-time" type="submit">+ Tempo De Acesso</button>
+</div>
+</div>
+<div class="trust-badges">
+<img alt="Pagamento seguro SSL" class="ssl-badge" src="elements/pre/garantia2.png"/>
+<img alt="Garantia de qualidade" class="quality-badge" src="elements/pre/garantia1.png"/>
+</div>
+<footer class="pre-footer">© 2026 Space Play. Todos os direitos reservados.</footer>
+</div>
+</section>
+</main>
+    <div aria-hidden="true" class="upgrade-overlay" hidden id="premium-upgrade-popup">
+      <div class="upgrade-backdrop" aria-hidden="true"></div>
+
+      <section aria-labelledby="upgrade-popup-title" aria-modal="true" class="upgrade-modal" role="dialog">
+        <h2 id="upgrade-popup-title">Tem certeza que deseja<br/>continuar com o plano Normal?</h2>
+        <p class="upgrade-copy">
+          Com o <strong>Premium</strong> você garante benefícios exclusivos e<br class="upgrade-copy-break"/>
+          ainda pode assistir de qualquer aparelho.
+        </p>
+
+        <div class="upgrade-premium-card">
+          <div class="upgrade-promo-label">Promoção Especial</div>
+
+          <div class="card-premium upgrade-card-body">
+            <div class="upgrade-card-title">PREMIUM</div>
+
+            <div class="features-box upgrade-features-box">
+              <ul>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> Assista em qualquer aparelho</li>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> +50.000 conteúdos</li>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> <span id="upgrade-lifetime-feature">Acesso vitalício por 1 mês inteiro</span></li>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> Até 3 telas simultâneas</li>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> Suporte 24hrs</li>
+                <li><img alt="✓" class="check-icon" src="elements/check.png"/> Acesso Antecipado a lançamentos</li>
+              </ul>
+
+              <button class="btn-buy upgrade-premium-button" id="upgrade-to-premium" type="button">
+                Comprar a Melhor Oferta
+              </button>
+            </div>
+          </div>
+
+          <button class="upgrade-keep-normal" id="upgrade-keep-normal" type="button">
+            Continuar ao plano normal...
+          </button>
+        </div>
+      </section>
+
+      <div aria-hidden="true" class="upgrade-marquee">
+        <div class="upgrade-marquee-track">
+          <span>ESSA OFERTA É POR TEMPO LIMITADO</span>
+          <span>ESSA OFERTA É POR TEMPO LIMITADO</span>
+          <span>ESSA OFERTA É POR TEMPO LIMITADO</span>
+          <span>ESSA OFERTA É POR TEMPO LIMITADO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
